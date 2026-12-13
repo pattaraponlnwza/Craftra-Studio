@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Craftra Studio · แผนงานทีม</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<style>
+/* =====================================================================
+   CRAFTRA STUDIO — Design System
+   1. Tokens   2. Base   3. Layout   4. Components   5. Views   6. Responsive
+   ===================================================================== */
+
+/* ---------- 1. TOKENS ---------- */
+:root{
+  color-scheme:dark;
+  /* colour */
+  --bg:#0a0d16;
+  --surface:#10141f;
+  --surface-2:#161b29;
+  --surface-3:#1d2335;
+  --line:#232a3d;
+  --line-2:#2f384f;
+  --tx:#eef1f8;
+  --tx-2:#b4bdd0;
+  --mut:#8791a8;
+  --ac:#6270f2;
+  --ac-h:#7684ff;
+  --ac-soft:rgba(98,112,242,.14);
+  --ac-tx:#aeb8ff;
+  --ok:#34d399;
+  --ok-soft:rgba(52,211,153,.12);
+  --warn:#f5b83d;
+  --warn-soft:rgba(245,184,61,.12);
+  --bad:#f4727f;
+  --bad-soft:rgba(244,114,127,.10);
+  /* spacing */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
+  /* shape */
+  --r-sm:8px;--r-md:10px;--r-lg:14px;
+  --h:36px;            /* control height */
+  --gap:var(--s4);     /* grid gap */
+  --pad:var(--s6);     /* page gutter */
+  --shadow:0 12px 40px rgba(0,0,0,.35);
+  --font:"Noto Sans Thai","IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+/* ---------- 2. BASE ---------- */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:400 15px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+h2{font-size:17px;font-weight:600;line-height:1.35}
+h3{font-size:15px;font-weight:600;line-height:1.4}
+h4{font-size:14px;font-weight:500;line-height:1.45}
+b{font-weight:600}
+:focus-visible{outline:2px solid var(--ac-h);outline-offset:2px}
+::selection{background:var(--ac-soft)}
+
+/* ---------- 3. LAYOUT ---------- */
+.wrap{width:100%;max-width:1360px;margin:0 auto;padding:var(--s6) var(--pad) var(--s12)}
+.stack{display:grid;gap:var(--s6)}
+.grid-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:var(--s3)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3)}
+.section-head span{color:var(--mut);font-size:13px}
+
+/* header: brand left, identity + actions right */
+header{display:flex;align-items:center;gap:var(--s3);padding-bottom:var(--s5)}
+.brand{display:flex;align-items:center;gap:var(--s3);min-width:0;flex:1}
+.brand svg{width:40px;height:40px;flex:none}
+.brand-text{min-width:0}
+.brand small{display:block;color:var(--mut);font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head-actions{display:flex;align-items:center;gap:var(--s2);flex:none}
+
+/* primary navigation */
+.tabs{display:flex;gap:var(--s1);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:var(--s6);-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;height:var(--h);padding:0 var(--s4);border:0;border-radius:var(--r-sm) var(--r-sm) 0 0;background:none;color:var(--mut);font-weight:500;white-space:nowrap;position:relative}
+.tabs button:hover{color:var(--tx);background:var(--surface-2)}
+.tabs button.on{color:var(--tx)}
+.tabs button.on::after{content:"";position:absolute;left:var(--s3);right:var(--s3);bottom:-1px;height:2px;border-radius:2px;background:var(--ac-h)}
+
+/* ---------- 4. COMPONENTS ---------- */
+/* button */
+button,input,select{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:var(--h);padding:0 var(--s4);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface-2);font-weight:500;line-height:1;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+button:hover{background:var(--surface-3);border-color:#3c4766}
+button:active{background:var(--surface-2)}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.pri:hover{background:var(--ac-h);border-color:var(--ac-h)}
+button.bad:hover{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+button.sm{height:30px;padding:0 var(--s3);font-size:13px;border-radius:var(--r-sm)}
+
+/* surface / card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5)}
+.card-title{font-size:13px;font-weight:500;color:var(--mut)}
+
+/* badge / chip */
+.badge,.chip{display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--tx-2);font-size:12px;font-weight:500;white-space:nowrap}
+.badge.ad,.chip.ac{background:var(--ac-soft);border-color:rgba(98,112,242,.4);color:var(--ac-tx)}
+.badge{max-width:220px;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:22px;height:24px}
+
+/* progress */
+.bar{height:6px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac-h);border-radius:inherit}
+
+/* form */
+label{display:block;font-size:13px;font-weight:500;color:var(--tx-2);margin:var(--s4) 0 var(--s2)}
+label:first-child{margin-top:0}
+input,select{width:100%;height:40px;padding:0 var(--s3);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-md);transition:border-color .15s}
+input:hover,select:hover{border-color:#3c4766}
+input:focus,select:focus{outline:none;border-color:var(--ac-h);box-shadow:0 0 0 3px var(--ac-soft)}
+input:disabled{color:var(--mut);background:var(--surface-2)}
+input[type=date]{color-scheme:dark}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--s2)}
+.roles label{display:flex;align-items:center;gap:var(--s2);margin:0;padding:0 var(--s3);height:40px;border:1px solid var(--line-2);border-radius:var(--r-md);color:var(--tx);cursor:pointer}
+.roles label:hover{border-color:#3c4766}
+.roles input{width:16px;height:16px;padding:0;accent-color:var(--ac)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,7,13,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:var(--s4);z-index:50}
+.box{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:var(--s6);width:100%;max-width:440px;max-height:calc(100dvh - var(--s8));overflow:auto;box-shadow:var(--shadow)}
+.box h3{font-size:17px;margin-bottom:var(--s5)}
+.row{display:flex;gap:var(--s2);justify-content:flex-end;margin-top:var(--s6)}
+.row.start{justify-content:flex-start;margin:0 0 var(--s3)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:var(--s6);transform:translateX(-50%);max-width:calc(100vw - var(--s8));background:var(--surface-3);border:1px solid var(--line-2);padding:var(--s3) var(--s4);border-radius:var(--r-md);display:none;z-index:60;box-shadow:var(--shadow);font-size:14px}
+
+/* empty state */
+.empty{color:var(--mut);font-size:13px;text-align:center;padding:var(--s6) var(--s3)}
+
+/* status colours */
+.lt{color:var(--bad);font-weight:600}
+.ok{color:var(--ok)}
+
+/* ---------- 5. VIEWS ---------- */
+/* overview + KPI */
+.overview{grid-column:span 7;display:flex;flex-direction:column;gap:var(--s2)}
+.overview .empty{grid-column:1/-1}
+.overview p{color:var(--mut);font-size:13px}
+.hero-number{font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.02em;margin-top:var(--s3)}
+.hero-number small{font-size:14px;font-weight:400;color:var(--mut);letter-spacing:0;margin-left:var(--s1)}
+.overview .bar{margin:var(--s3) 0 var(--s4)}
+.mini-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s3) var(--s8)}
+.mini-row{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;align-items:center;gap:var(--s3);font-size:13px;color:var(--tx-2)}
+.mini-row b{white-space:nowrap;text-align:right;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}
+.mini-row .bar{height:4px}
+.kpi-grid{grid-column:span 5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--gap)}
+.kpi{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s2);min-height:96px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4) var(--s5)}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi b{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* my progress */
+.stat-main{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s2)}
+.stat-main b{font-size:32px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.stat-main .bar{margin:var(--s1) 0}
+.stat-main small{font-size:13px;color:var(--mut)}
+.stat{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s2);min-height:96px;padding:var(--s4) var(--s5)}
+.stat span{font-size:13px;color:var(--mut)}
+.stat b{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.board-nav{display:none}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s3);min-height:160px;display:flex;flex-direction:column;gap:var(--s2)}
+.col-body{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.col-head{display:flex;justify-content:space-between;align-items:center;padding:var(--s1) var(--s2) var(--s2)}
+.col-head h3{font-size:14px;display:flex;align-items:center;gap:var(--s2)}
+.col-head h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.col[data-s=doing] .col-head h3::before{background:var(--warn)}
+.col[data-s=done] .col-head h3::before{background:var(--ok)}
+.col-head em{font-style:normal;min-width:24px;text-align:center;font-size:12px;color:var(--mut);background:var(--surface-3);padding:1px var(--s2);border-radius:99px}
+
+/* task card */
+.task{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s2);transition:border-color .15s}
+.task:hover{border-color:var(--line-2)}
+.task.late{border-color:rgba(244,114,127,.45);background:linear-gradient(var(--bad-soft),var(--bad-soft)),var(--surface-2)}
+.task h4{line-height:1.5}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);font-size:12px;color:var(--mut);align-items:center}
+.act{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s1)}
+.act button{height:30px;padding:0 var(--s3);font-size:13px;border-radius:var(--r-sm)}
+
+/* groups / lists (team, requests, history, admin) */
+.grp{margin-bottom:var(--s8)}
+.grp>h3{font-size:16px;margin-bottom:var(--s3)}
+.grp h4.r{margin:var(--s4) 0 var(--s2);font-size:13px;font-weight:500;color:var(--ac-tx)}
+.list{display:grid;gap:var(--s2)}
+.list>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.list>div>b{display:inline}
+.list .meta{margin:0}
+
+/* login / signup */
+.center{max-width:420px;margin:0 auto;padding-top:clamp(var(--s8),12vh,120px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s3)}
+.center>svg{width:56px;height:56px}
+.center p{color:var(--mut);margin-bottom:var(--s3)}
+.center .card{width:100%;text-align:left;padding:var(--s6)}
+.center .row{margin-top:var(--s6)}
+.center>button.pri{height:42px;padding:0 var(--s6)}
+
+/* ---------- 6. RESPONSIVE ---------- */
+/* laptop and below: stack overview, narrower board → segmented status nav */
+@media(max-width:1100px){
+  :root{--pad:var(--s5)}
+  .overview,.kpi-grid{grid-column:1/-1}
+  .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stat-main{grid-column:span 12}
+  .stat{grid-column:span 3}
+}
+/* tablet and below: one status at a time, tasks in a card grid */
+@media(max-width:1023px){
+  .board-nav{display:flex;gap:var(--s1);padding:var(--s1);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:var(--s3)}
+  .board-nav button{flex:1;min-width:0;height:34px;padding:0 var(--s2);border:0;background:none;color:var(--mut);border-radius:var(--r-sm);gap:var(--s2)}
+  .board-nav button:hover{background:var(--surface-2);color:var(--tx)}
+  .board-nav button.on{background:var(--surface-3);color:var(--tx)}
+  .board-nav em{font-style:normal;font-size:12px;color:var(--mut)}
+  .board.seg{display:block}
+  .board.seg .col{display:none;min-height:0;padding:0;background:none;border:0}
+  .board.seg .col.on{display:flex}
+  .board.seg .col-head{display:none}
+  .board.seg .col .col-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:var(--s2)}
+  .board.seg .col .empty{grid-column:1/-1}
+}
+@media(max-width:700px){
+  :root{--pad:var(--s4);--gap:var(--s3)}
+  .wrap{padding-top:var(--s4);padding-bottom:var(--s10)}
+  header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand brand" "who acts";gap:var(--s3);padding-bottom:var(--s4)}
+  .brand{grid-area:brand}
+  .brand svg{width:36px;height:36px}
+  header>.badge{grid-area:who;justify-self:start}
+  .head-actions{grid-area:acts}
+  .tabs{margin:0 calc(var(--pad)*-1) var(--s5);padding:0 var(--pad)}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{min-height:88px;padding:var(--s3) var(--s4)}
+  .stat{grid-column:span 6;min-height:88px;padding:var(--s3) var(--s4)}
+  .stat-main{grid-column:span 12}
+  .hero-number{font-size:34px}
+  .mini-row{grid-template-columns:80px minmax(0,1fr) 44px}
+  .card{padding:var(--s4)}
+  .box{padding:var(--s5)}
+  .row{flex-wrap:wrap}
+  .row button{flex:1}
+  .board.seg .col .col-body{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+  .brand h1{font-size:18px}
+  .kpi b,.stat b{font-size:24px}
+  .tabs button{padding:0 var(--s3)}
+}
+/* wide desktop: keep more air at the gutters */
+@media(min-width:1600px){:root{--pad:var(--s8)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="toast"></div>
+<script>
+// ===== ตั้งค่า: ใส่ค่าจากหน้า Supabase > Project Settings > API =====
+const SUPABASE_URL='https://jrnupqbsvhixvswanhdc.supabase.co';
+const SUPABASE_KEY='sb_publishable_tOUW6Zgh676ag_guUfF4ow_b4c_PApp';
+const ROLES=['Scripter','VFX','UI/UX','Animation','Map','Design','Sound'];
+const ST=[{k:'todo',t:'ยังไม่ทำ'},{k:'doing',t:'กำลังทำ'},{k:'done',t:'ทำเสร็จแล้ว'}];
+const PRL={high:'สูง',mid:'กลาง',low:'ต่ำ'};
+
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{if(!s)return '-';const d=new Date(s);return isNaN(d)?'-':d.toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'numeric'})};
+const fmtT=s=>new Date(s).toLocaleString('th-TH',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const todayS=()=>new Date().toISOString().slice(0,10);
+const groupBy=(a,f)=>a.reduce((o,x)=>{(o[f(x)]=o[f(x)]||[]).push(x);return o},{});
+const LOGO='<svg width="44" height="44" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#12123a" stroke="#4f6bff" stroke-width="4"/><polygon points="50,18 76,32 50,46 24,32" fill="#c5caff"/><polygon points="24,32 50,46 50,74 24,60" fill="#4f6bff"/><polygon points="50,46 76,32 76,60 50,74" fill="#3236b8"/><text x="50" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#c5caff" font-family="sans-serif">CS</text></svg>';
+
+let user,me,P=[],T=[],R=[],H=[],tab='mine',modal=null,bst='todo'; // bst = สถานะที่เลือกบนจอเล็ก (UI เท่านั้น)
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
+const pname=id=>(P.find(p=>p.id===id)||{}).real_name||'ยังไม่มีผู้รับ';
+const discordName=()=>{const m=user.user_metadata||{};return (m.custom_claims&&m.custom_claims.global_name)||m.full_name||m.name||'Discord user'};
+const late=t=>t.status!=='done'&&t.due&&t.due<todayS();
+const mine=t=>me.roles.includes(t.cat);
+const canMove=t=>me.is_admin||t.assignee===me.id||(!t.assignee&&mine(t));
+const canDecide=r=>{const t=T.find(x=>x.id===r.task_id);return t&&r.status==='pending'&&(me.is_admin||(mine(t)&&r.requester!==me.id))};
+// ===== เริ่มต้น =====
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  user=session&&session.user;
+  if(!user)return viewLogin();
+  const {data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+  if(!data)return viewSignup();
+  me=data;await load();draw();
+}
+async function load(){
+  const [p,t,r,h]=await Promise.all([
+    sb.from('profiles').select('*').order('real_name'),
+    sb.from('tasks').select('*').order('due',{nullsFirst:false}),
+    sb.from('requests').select('*').order('created_at',{ascending:false}),
+    sb.from('history').select('*').order('created_at',{ascending:false}).limit(300)]);
+  if(p.error||t.error)return toast('โหลดข้อมูลไม่สำเร็จ: '+(p.error||t.error).message);
+  P=p.data;T=t.data;R=r.data||[];H=h.data||[];
+}
+const run=async(q,ok)=>{const {error}=await q;if(error)toast('ทำรายการไม่สำเร็จ: '+error.message);else{if(ok)toast(ok);await load();draw()}};
+
+// ===== หน้าล็อกอิน / สมัคร =====
+function viewLogin(){
+  $('#app').innerHTML=`<div class="center">${LOGO}<h1>Craftra Studio</h1><p>แผนงานทีมพัฒนาเกม Roblox</p>
+  <button class="pri" id="login">เข้าสู่ระบบด้วย Discord</button></div>`;
+  $('#login').onclick=()=>sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});
+}
+function viewSignup(){
+  $('#app').innerHTML=`<div class="center">${LOGO}<h1>สมัครเข้าทีม</h1><div class="card">
+  <label>ชื่อ Discord</label><input value="${esc(discordName())}" disabled>
+  <label for="rn">ชื่อจริง</label><input id="rn" maxlength="60">
+  <label>ตำแหน่งของคุณ (เลือกได้หลายตำแหน่ง)</label>
+  <div class="roles">${ROLES.map(r=>`<label><input type="checkbox" value="${r}">${r}</label>`).join('')}</div>
+  <div class="row"><button data-a="out">ออกจากระบบ</button><button class="pri" id="su">สมัคร</button></div></div></div>`;
+  $('#su').onclick=async()=>{
+    const real_name=$('#rn').value.trim(),roles=[...document.querySelectorAll('.roles input:checked')].map(x=>x.value);
+    if(!real_name)return toast('กรุณากรอกชื่อจริง');
+    if(!roles.length)return toast('กรุณาเลือกอย่างน้อย 1 ตำแหน่ง');
+    const {error}=await sb.from('profiles').insert({id:user.id,discord_name:discordName(),real_name,roles});
+    if(error)return toast('สมัครไม่สำเร็จ: '+error.message);
+    boot();
+  };
+}
+
+// ===== หน้าหลัก =====
+function card(t){
+  const mv=canMove(t),i=ST.findIndex(s=>s.k===t.status),mineT=t.assignee===me.id;
+  const pend=R.some(r=>r.task_id===t.id&&r.requester===me.id&&r.status==='pending');
+  const crossRole=!mine(t);
+  return `<div class="task ${late(t)?'late':''}"><h4>${esc(t.name)}</h4>
+  <div class="meta"><span class="chip">${esc(t.cat)}</span><span>${esc(pname(t.assignee))}</span><span>ความสำคัญ${PRL[t.pri]||''}</span></div>
+  <div class="meta"><span>กำหนดส่ง ${fmt(t.due)}</span>${late(t)?'<span class="lt">เลยกำหนดส่ง</span>':''}${t.status==='done'?`<span class="ok">เสร็จจริง ${fmt(t.done_at)}</span>`:''}</div>
+  <div class="act">${mv&&i>0?`<button data-a="mv" data-id="${t.id}" data-s="${ST[i-1].k}">← ${ST[i-1].t}</button>`:''}${mv&&i<2?`<button class="pri" data-a="mv" data-id="${t.id}" data-s="${ST[i+1].k}">${ST[i+1].t} →</button>`:''}
+  ${!mineT&&!pend?`<button data-a="rq" data-id="${t.id}">${crossRole?'ขอรับงานแทนตำแหน่งนี้':'ขอรับงาน'}</button>`:''}${pend?'<span class="chip">รออนุมัติ</span>':''}
+  ${me.is_admin?`<button data-a="et" data-id="${t.id}">แก้ไข</button><button class="bad" data-a="dt" data-id="${t.id}">ลบ</button>`:''}</div></div>`;
+}
+function draw(){
+  const pendN=R.filter(canDecide).length;
+  const tabs=[['mine','งานของฉัน'],['team','งานทั้งทีม'],['req','คำขอรับงาน'+(pendN?` (${pendN})`:'')],['hist','ประวัติ']];
+  if(me.is_admin)tabs.push(['admin','จัดการงาน']);
+  $('#app').innerHTML=`<header><div class="brand">${LOGO}<div class="brand-text"><h1>Craftra Studio</h1><small>${esc(me.real_name)} · Discord: ${esc(me.discord_name)}</small></div></div>
+  <span class="badge ${me.is_admin?'ad':''}">${me.is_owner?'แอดมิน (เจ้าของ)':me.is_admin?'แอดมิน':esc(me.roles.join(', '))}</span><div class="head-actions"><button class="sm" data-a="rf">รีเฟรช</button><button class="sm" data-a="out">ออกจากระบบ</button></div></header>
+  <nav class="tabs">${tabs.map(([k,t])=>`<button class="${tab===k?'on':''}" data-a="tab" data-id="${k}">${t}</button>`).join('')}</nav>${body()}`;
+}
+// กระดานสถานะ: เดสก์ท็อป 3 คอลัมน์เท่ากัน / จอเล็กสลับทีละสถานะ
+function board(L){
+  return `<div class="board-nav" role="tablist">${ST.map(s=>`<button class="${bst===s.k?'on':''}" data-a="bs" data-id="${s.k}">${s.t} <em>${L.filter(t=>t.status===s.k).length}</em></button>`).join('')}</div>
+  <div class="board seg">${ST.map(s=>{const l=L.filter(t=>t.status===s.k);return `<div class="col ${bst===s.k?'on':''}" data-s="${s.k}"><div class="col-head"><h3>${s.t}</h3><em>${l.length}</em></div><div class="col-body">${l.length?l.map(card).join(''):'<div class="empty">ยังไม่มีงาน</div>'}</div></div>`}).join('')}</div>`;
+}
+function body(){
+  if(tab==='mine'){
+    const L=T.filter(mine),n=k=>L.filter(t=>t.status===k).length,pct=L.length?Math.round(n('done')/L.length*100):0;
+    const allDone=T.filter(t=>t.status==='done').length,allPct=T.length?Math.round(allDone/T.length*100):0,dueSoon=T.filter(t=>t.status!=='done'&&t.due&&t.due<=new Date(Date.now()+7*864e5).toISOString().slice(0,10)).length;
+    const roleRows=ROLES.map(r=>{const x=T.filter(t=>t.cat===r),d=x.filter(t=>t.status==='done').length;return [r,x.length,d,x.length?Math.round(d/x.length*100):0]}).filter(x=>x[1]);
+    const lateN=L.filter(late).length;
+    return `<div class="stack"><section class="grid-12"><div class="card overview"><h2>ภาพรวมงานของทีม</h2><p>สรุปความคืบหน้าจากทุกตำแหน่ง</p><div class="hero-number">${allPct}% <small>เสร็จแล้ว</small></div><div class="bar"><i style="width:${allPct}%"></i></div><div class="mini-bars">${roleRows.map(x=>`<div class="mini-row"><span>${esc(x[0])}</span><div class="bar"><i style="width:${x[3]}%"></i></div><b>${x[3]}%</b></div>`).join('')||'<div class="empty">ยังไม่มีข้อมูลทีม</div>'}</div></div><div class="kpi-grid"><div class="kpi"><span>งานทั้งหมด</span><b>${T.length}</b></div><div class="kpi"><span>งานของฉัน</span><b>${L.length}</b></div><div class="kpi"><span>เสร็จแล้วทั้งทีม</span><b class="ok">${allDone}</b></div><div class="kpi"><span>ครบกำหนดใน 7 วัน</span><b class="${dueSoon?'lt':''}">${dueSoon}</b></div></div></section>
+    <section><div class="section-head"><h2>งานของฉัน</h2><span>แยกตามสถานะงาน</span></div><div class="grid-12"><div class="card stat-main"><span class="card-title">ความคืบหน้างานตำแหน่งของฉัน</span><b>${pct}%</b><div class="bar"><i style="width:${pct}%"></i></div><small>เสร็จ ${n('done')} จาก ${L.length}</small></div>
+    <div class="card stat"><span>ยังไม่ทำ</span><b>${n('todo')}</b></div><div class="card stat"><span>กำลังทำ</span><b>${n('doing')}</b></div>
+    <div class="card stat"><span>ทำเสร็จแล้ว</span><b class="ok">${n('done')}</b></div><div class="card stat"><span>เลยกำหนดส่ง</span><b class="${lateN?'lt':''}">${lateN}</b></div></div></section>
+    <section>${board(L)}</section></div>`;
+  }
+  if(tab==='team'){ // จัดกลุ่มตามชื่อผู้รับก่อน แล้วค่อยตำแหน่ง
+    const g=groupBy(T,t=>pname(t.assignee));
+    return Object.keys(g).sort().map(n=>`<div class="grp"><h3>${esc(n)}</h3>${Object.entries(groupBy(g[n],t=>t.cat)).map(([r,l])=>`<h4 class="r">${esc(r)}</h4><div class="grid-auto">${l.map(card).join('')}</div>`).join('')}</div>`).join('')||'<div class="empty">ยังไม่มีงาน</div>';
+  }
+  if(tab==='req'){
+    const dec=R.filter(canDecide),my=R.filter(r=>r.requester===me.id);
+    const row=(r,btn)=>{const t=T.find(x=>x.id===r.task_id)||{};return `<div><div><b>${esc(t.name||'(งานถูกลบ)')}</b> <span class="chip">${esc(t.cat||'')}</span></div><div class="meta"><span>ผู้ขอ: ${esc(pname(r.requester))}</span><span>ผู้ถือครองปัจจุบัน: ${esc(pname(t.assignee))}</span><span>${fmtT(r.created_at)}</span></div>${btn}</div>`};
+    return `<div class="grp"><h3>รอฉันอนุมัติ</h3><div class="list">${dec.map(r=>row(r,`<div class="act"><button class="pri" data-a="ok" data-id="${r.id}">อนุมัติ</button><button class="bad" data-a="no" data-id="${r.id}">ปฏิเสธ</button></div>`)).join('')||'<div class="empty">ไม่มีคำขอที่รอ</div>'}</div></div>
+    <div class="grp"><h3>คำขอของฉัน</h3><div class="list">${my.map(r=>row(r,`<div class="meta"><span>สถานะ: ${{pending:'รออนุมัติ',approved:'อนุมัติแล้ว',rejected:'ถูกปฏิเสธ'}[r.status]}</span></div>`)).join('')||'<div class="empty">ยังไม่เคยขอรับงาน</div>'}</div></div>`;
+  }
+  if(tab==='hist'){ // จัดกลุ่มตามชื่อผู้รับก่อน แล้วค่อยตำแหน่ง
+    const g=groupBy(H,h=>h.to_name||'—');
+    return Object.keys(g).sort().map(n=>`<div class="grp"><h3>${esc(n)}</h3>${Object.entries(groupBy(g[n],h=>h.role||'-')).map(([r,l])=>`<h4 class="r">${esc(r)}</h4><div class="list">${l.map(h=>`<div><b>${esc(h.task_name)}</b><div class="meta"><span>${esc(h.from_name)} → ${esc(h.to_name)}</span><span>${fmtT(h.created_at)}</span><span>ดำเนินการโดย ${esc(h.actor_name)}</span></div></div>`).join('')}</div>`).join('')}</div>`).join('')||'<div class="empty">ยังไม่มีประวัติ</div>';
+  }
+  if(tab==='admin')return `<div class="grp"><h3>สมาชิกและแอดมิน</h3><div class="list">${P.map(p=>`<div><div><b>${esc(p.real_name)}</b> <span class="chip">${esc(p.roles.join(', '))}</span> ${p.is_owner?'<span class="chip ac">เจ้าของ</span>':p.is_admin?'<span class="chip ac">แอดมิน</span>':''}</div><div class="meta"><span>Discord: ${esc(p.discord_name)}</span></div>${me.is_owner&&!p.is_owner?`<div class="act"><button data-a="ad" data-id="${p.id}" data-v="${p.is_admin?0:1}">${p.is_admin?'ยกเลิกแอดมิน':'ตั้งเป็นแอดมิน'}</button></div>`:''}</div>`).join('')}</div></div>
+  <div class="grp"><h3>งานทั้งหมด</h3><div class="row start"><button class="pri" data-a="et">+ เพิ่มงาน</button></div><div class="grid-auto">${T.map(card).join('')}</div></div>`;
+}
+
+// ===== หน้าต่างเพิ่ม/แก้ไขงาน (แอดมิน) =====
+function taskForm(id){
+  const t=T.find(x=>x.id===id)||{name:'',cat:ROLES[0],pri:'mid',due:'',assignee:''};
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="box"><h3>${id?'แก้ไขงาน':'เพิ่มงานใหม่'}</h3>
+  <label>ชื่องาน</label><input id="fn" value="${esc(t.name)}" maxlength="100">
+  <label>ตำแหน่งที่รับผิดชอบ</label><select id="fc">${ROLES.map(r=>`<option ${r===t.cat?'selected':''}>${r}</option>`).join('')}</select>
+  <label>ผู้รับงาน</label><select id="fa"><option value="">ยังไม่มีผู้รับ</option>${P.map(p=>`<option value="${p.id}" ${p.id===t.assignee?'selected':''}>${esc(p.real_name)}</option>`).join('')}</select>
+  <label>ความสำคัญ</label><select id="fp">${Object.entries(PRL).map(([k,v])=>`<option value="${k}" ${k===t.pri?'selected':''}>${v}</option>`).join('')}</select>
+  <label>วันกำหนดส่ง</label><input id="fd" type="date" value="${t.due||''}">
+  <div class="row"><button id="fx">ยกเลิก</button><button class="pri" id="fs">บันทึก</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#fx').onclick=()=>m.remove();
+  m.querySelector('#fs').onclick=async()=>{
+    const name=m.querySelector('#fn').value.trim();if(!name)return toast('กรุณาใส่ชื่องาน');
+    const d={name,cat:m.querySelector('#fc').value,assignee:m.querySelector('#fa').value||null,pri:m.querySelector('#fp').value,due:m.querySelector('#fd').value||null};
+    m.remove();await run(id?sb.from('tasks').update(d).eq('id',id):sb.from('tasks').insert(d),'บันทึกแล้ว');
+  };
+}
+
+// ===== จัดการการคลิกทั้งหมด =====
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==='tab'){tab=id;draw()}
+  else if(a==='bs'){bst=id;draw()}
+  else if(a==='rf'){load().then(draw)}
+  else if(a==='out'){sb.auth.signOut().then(()=>{user=me=null;viewLogin()})}
+  else if(a==='mv')run(sb.rpc('move_task',{p_task:id,p_status:b.dataset.s}));
+  else if(a==='rq')run(sb.rpc('request_task',{p_task:id}),'ส่งคำขอแล้ว');
+  else if(a==='ok')run(sb.rpc('decide_request',{p_req:id,p_ok:true}),'อนุมัติแล้ว');
+  else if(a==='no')run(sb.rpc('decide_request',{p_req:id,p_ok:false}),'ปฏิเสธแล้ว');
+  else if(a==='ad')run(sb.rpc('set_admin',{p_user:id,p_admin:b.dataset.v==='1'}),'อัปเดตสิทธิ์แล้ว');
+  else if(a==='et')taskForm(id);
+  else if(a==='dt'){if(confirm('ลบงานนี้ใช่หรือไม่'))run(sb.from('tasks').delete().eq('id',id),'ลบแล้ว')}
+});
+boot();
+</script>
+</body>
+</html>
